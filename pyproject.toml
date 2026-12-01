@@ -1,0 +1,21 @@
+[project]
+name = "kbf-treesitter"
+version = "0.1.0"
+description = "Syntax-level import extraction for the knowledge framework — tree-sitter grammars behind one contract."
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = ["tree-sitter>=0.23,<0.28"]
+
+[project.optional-dependencies]
+go = ["tree-sitter-go"]
+python = ["tree-sitter-python"]
+javascript = ["tree-sitter-javascript"]
+typescript = ["tree-sitter-typescript"]
+all = ["tree-sitter-go", "tree-sitter-python", "tree-sitter-javascript", "tree-sitter-typescript"]
+
+[project.scripts]
+kbf-ts = "kbf_treesitter.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
